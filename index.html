@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remove Background Music AI — Free Online Vocal Remover &amp; BPM Key Finder</title>
+  <meta name="description" content="Official GitHub Pages hub for RemoveBackgroundMusic.app. Remove background music from video and audio with AI, isolate crisp speech, and detect song BPM, key, and Camelot codes online." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Remove Background Music AI — Online Vocal Isolation &amp; Audio Tools" />
+  <meta property="og:description" content="Strip background music from MP4, MOV, MP3, WAV, and M4A while preserving natural voice. Plus a free local Key &amp; BPM Finder." />
+  <meta property="og:url" content="https://removebackgroundmusic.app/" />
+  <!-- Optional: Paste your Google Search Console HTML verification meta tag on the line below -->
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RemoveBackgroundMusic.app",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web",
+    "url": "https://removebackgroundmusic.app/",
+    "description": "Browser-based AI tool to remove background music from videos and audio files while keeping clean vocals, plus a free Key & BPM Finder."
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0c101d;
+      --surface: #141a2b;
+      --surface-2: #1c243b;
+      --border: #2a3554;
+      --text: #f3f6fc;
+      --muted: #a1b0cc;
+      --accent: #6366f1;
+      --accent-bright: #818cf8;
+      --teal: #14b8a6;
+      --teal-bright: #2dd4bf;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at 15% 10%, #192242 0%, var(--bg) 48%);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--teal-bright); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      border-bottom: 1px solid rgba(42, 53, 84, 0.7);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(12, 16, 29, 0.88);
+      backdrop-filter: blur(10px);
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      color: #fff;
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 20px; align-items: center; font-size: 14px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+    .btn {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--accent), #4f46e5);
+      color: #fff !important;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 10px;
+      text-decoration: none !important;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.94; transform: translateY(-1px); }
+    .btn-lg { padding: 14px 28px; font-size: 16px; border-radius: 12px; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text) !important;
+    }
+    .btn-outline:hover { border-color: var(--accent-bright); background: rgba(99, 102, 241, 0.12); }
+
+    .hero { padding: 72px 0 56px; text-align: center; }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal-bright);
+      background: rgba(20, 184, 166, 0.12);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 50px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    h1 span { color: var(--accent-bright); }
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto 28px;
+      font-size: 18px;
+      color: var(--muted);
+    }
+    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    section { padding: 48px 0; }
+    h2 { font-size: 28px; margin-bottom: 14px; letter-spacing: -0.01em; }
+    .section-lead { color: var(--muted); margin-bottom: 28px; max-width: 720px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .step-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal-bright);
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .card h3 { font-size: 19px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 15px; }
+
+    .compare-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .wave-card {
+      background: #090c16;
+      border-radius: 12px;
+      padding: 18px;
+      border: 1px solid var(--border);
+    }
+    .wave-card.after { border-color: rgba(20, 184, 166, 0.55); }
+    .wave-label { font-size: 13px; font-weight: 700; margin-bottom: 10px; display: block; }
+    .wave-label.before { color: #f87171; }
+    .wave-label.after { color: var(--teal-bright); }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 12px;
+    }
+    .faq-item h3 { font-size: 16px; margin-bottom: 6px; }
+    .faq-item p { color: var(--muted); font-size: 14.5px; }
+
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(20, 184, 166, 0.16));
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      border-radius: 20px;
+      padding: 40px 28px;
+      text-align: center;
+      margin: 24px 0 48px;
+    }
+    .cta-banner h2 { margin-bottom: 10px; }
+    .cta-banner p { color: var(--muted); margin-bottom: 22px; }
+
+    footer {
+      border-top: 1px solid rgba(42, 53, 84, 0.7);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="https://removebackgroundmusic.app/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6366f1" />
+              <stop offset="100%" stop-color="#14b8a6" />
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="8" fill="url(#g)" />
+          <rect x="6" y="12" width="3" height="8" rx="1.5" fill="#fff" opacity="0.75" />
+          <rect x="11" y="9" width="3" height="14" rx="1.5" fill="#fff" />
+          <rect x="16" y="6" width="3" height="20" rx="1.5" fill="#fff" />
+          <rect x="21" y="10" width="3" height="12" rx="1.5" fill="#fff" />
+          <rect x="26" y="13" width="2.5" height="6" rx="1.2" fill="#fff" opacity="0.75" />
+        </svg>
+        RemoveBackgroundMusic.app
+      </a>
+      <nav class="nav-links">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#tools">Audio Tools</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn" href="https://removebackgroundmusic.app/">Open Web App &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">Browser-Based AI Audio Toolkit</span>
+      <h1>Remove Background Music from Video &amp; Audio — <span>Keep Every Word Clear</span></h1>
+      <p>
+        Need to fix a YouTube copyright claim, clean up noisy podcast dialogue, or swap music on TikTok &amp; Reels?
+        Use <a href="https://removebackgroundmusic.app/">RemoveBackgroundMusic.app</a> to
+        <a href="https://removebackgroundmusic.app/">remove background music from video</a> and audio tracks online in seconds — no desktop software required.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-lg" href="https://removebackgroundmusic.app/">Remove Background Music Now &rarr;</a>
+        <a class="btn btn-lg btn-outline" href="https://removebackgroundmusic.app/key-bpm-finder">Free Key &amp; BPM Finder</a>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <h2>How AI Background Music Removal Works</h2>
+      <p class="section-lead">
+        Whether you are working with MP4, MOV, MP3, WAV, or M4A clips, our browser-based
+        <a href="https://removebackgroundmusic.app/">AI vocal remover</a> separates speech from instrumentals in three quick steps.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="step-tag">STEP 01</span>
+          <h3>Upload Video or Audio</h3>
+          <p>Drop your MP4, MOV, MP3, WAV, or M4A file straight into your browser. Zero desktop installation or DAW setup needed.</p>
+        </div>
+        <div class="card">
+          <span class="step-tag">STEP 02</span>
+          <h3>AI Isolates Clean Speech</h3>
+          <p>Deep audio source-separation models detect human dialogue and strip away loud background tracks, beats, and ambient music.</p>
+        </div>
+        <div class="card">
+          <span class="step-tag">STEP 03</span>
+          <h3>Export &amp; Re-Score</h3>
+          <p>Download your clean voice track ready for royalty-free soundtracks, accurate AI subtitles, dubbing, or podcast mastering.</p>
+        </div>
+      </div>
+
+      <div class="compare-box">
+        <div class="wave-card">
+          <span class="wave-label before">BEFORE — Original Mixed Track (Voice + Loud Music)</span>
+          <svg viewBox="0 0 400 72" width="100%" height="72" aria-label="Mixed audio waveform">
+            <g fill="#6366f1">
+              <rect x="4" y="20" width="6" height="32" rx="3" /><rect x="16" y="10" width="6" height="52" rx="3" fill="#f472b6" />
+              <rect x="28" y="16" width="6" height="40" rx="3" /><rect x="40" y="6" width="6" height="60" rx="3" fill="#f472b6" />
+              <rect x="52" y="18" width="6" height="36" rx="3" /><rect x="64" y="12" width="6" height="48" rx="3" />
+              <rect x="76" y="4" width="6" height="64" rx="3" fill="#f472b6" /><rect x="88" y="14" width="6" height="44" rx="3" />
+              <rect x="100" y="8" width="6" height="56" rx="3" /><rect x="112" y="18" width="6" height="36" rx="3" fill="#f472b6" />
+              <rect x="124" y="10" width="6" height="52" rx="3" /><rect x="136" y="6" width="6" height="60" rx="3" fill="#f472b6" />
+              <rect x="148" y="16" width="6" height="40" rx="3" /><rect x="160" y="12" width="6" height="48" rx="3" />
+              <rect x="172" y="8" width="6" height="56" rx="3" fill="#f472b6" /><rect x="184" y="20" width="6" height="32" rx="3" />
+              <rect x="196" y="6" width="6" height="60" rx="3" /><rect x="208" y="14" width="6" height="44" rx="3" fill="#f472b6" />
+              <rect x="220" y="10" width="6" height="52" rx="3" /><rect x="232" y="18" width="6" height="36" rx="3" />
+              <rect x="244" y="6" width="6" height="60" rx="3" fill="#f472b6" /><rect x="256" y="14" width="6" height="44" rx="3" />
+              <rect x="268" y="10" width="6" height="52" rx="3" fill="#f472b6" /><rect x="280" y="18" width="6" height="36" rx="3" />
+              <rect x="292" y="8" width="6" height="56" rx="3" /><rect x="304" y="12" width="6" height="48" rx="3" fill="#f472b6" />
+              <rect x="316" y="16" width="6" height="40" rx="3" /><rect x="328" y="6" width="6" height="60" rx="3" />
+              <rect x="340" y="14" width="6" height="44" rx="3" fill="#f472b6" /><rect x="352" y="10" width="6" height="52" rx="3" />
+              <rect x="364" y="18" width="6" height="36" rx="3" /><rect x="376" y="12" width="6" height="48" rx="3" fill="#f472b6" />
+              <rect x="388" y="20" width="6" height="32" rx="3" />
+            </g>
+          </svg>
+        </div>
+        <div class="wave-card after">
+          <span class="wave-label after">AFTER — Isolated Clean Vocals (Music Stripped)</span>
+          <svg viewBox="0 0 400 72" width="100%" height="72" aria-label="Clean vocal waveform">
+            <g fill="#2dd4bf">
+              <rect x="4" y="30" width="6" height="12" rx="3" opacity="0.4" /><rect x="16" y="22" width="6" height="28" rx="3" />
+              <rect x="28" y="14" width="6" height="44" rx="3" /><rect x="40" y="20" width="6" height="32" rx="3" />
+              <rect x="52" y="28" width="6" height="16" rx="3" /><rect x="64" y="32" width="6" height="8" rx="3" opacity="0.4" />
+              <rect x="76" y="32" width="6" height="8" rx="3" opacity="0.4" /><rect x="88" y="18" width="6" height="36" rx="3" />
+              <rect x="100" y="10" width="6" height="52" rx="3" /><rect x="112" y="16" width="6" height="40" rx="3" />
+              <rect x="124" y="24" width="6" height="24" rx="3" /><rect x="136" y="30" width="6" height="12" rx="3" opacity="0.4" />
+              <rect x="148" y="16" width="6" height="40" rx="3" /><rect x="160" y="12" width="6" height="48" rx="3" />
+              <rect x="172" y="20" width="6" height="32" rx="3" /><rect x="184" y="28" width="6" height="16" rx="3" />
+              <rect x="196" y="32" width="6" height="8" rx="3" opacity="0.4" /><rect x="208" y="20" width="6" height="32" rx="3" />
+              <rect x="220" y="12" width="6" height="48" rx="3" /><rect x="232" y="18" width="6" height="36" rx="3" />
+              <rect x="244" y="26" width="6" height="20" rx="3" /><rect x="256" y="32" width="6" height="8" rx="3" opacity="0.4" />
+              <rect x="268" y="32" width="6" height="8" rx="3" opacity="0.4" /><rect x="280" y="16" width="6" height="40" rx="3" />
+              <rect x="292" y="10" width="6" height="52" rx="3" /><rect x="304" y="18" width="6" height="36" rx="3" />
+              <rect x="316" y="24" width="6" height="24" rx="3" /><rect x="328" y="30" width="6" height="12" rx="3" opacity="0.4" />
+              <rect x="340" y="18" width="6" height="36" rx="3" /><rect x="352" y="14" width="6" height="44" rx="3" />
+              <rect x="364" y="22" width="6" height="28" rx="3" /><rect x="376" y="28" width="6" height="16" rx="3" />
+              <rect x="388" y="32" width="6" height="8" rx="3" opacity="0.4" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <h2>Complete Free Audio Ecosystem for Creators &amp; DJs</h2>
+      <p class="section-lead">
+        Explore all tools, browser extensions, and tutorials built around our audio workflow:
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>AI Background Music Remover</h3>
+          <p>
+            Cleanly <a href="https://removebackgroundmusic.app/">strip background music online</a> from YouTube clips, podcasts,
+            interviews, and short-form videos while keeping spoken words clear.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Online Key &amp; BPM Finder</h3>
+          <p>
+            Analyze any audio file to detect song tempo (BPM), musical key, and Camelot wheel code instantly with our free
+            <a href="https://removebackgroundmusic.app/key-bpm-finder">Key &amp; BPM Finder</a>.
+          </p>
+        </div>
+        <div class="card">
+          <h3>BPM &amp; Key Finder Chrome Extension</h3>
+          <p>
+            Install <a href="https://chromewebstore.google.com/detail/bpm-key-finder-%E2%80%93-tap-temp/lpklajhjhmkibgkkegfblldapdmmkjmm">BPM &amp; Key Finder – Tap Tempo on Chrome Web Store</a>
+            for 100% local offline detection — your files never leave your computer.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Creator Guides &amp; Audio Blog</h3>
+          <p>
+            Read practical audio editing workflows on the
+            <a href="https://removebackgroundmusic.app/blog/">RemoveBackgroundMusic Blog</a>, or explore our quick companion guides on
+            <a href="https://sites.google.com/view/removebgmusic/">Google Sites</a> and
+            <a href="https://remove-background-music.lovable.app/">Lovable</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>What video and audio formats are supported?</h3>
+        <p>You can process common video and audio formats including MP4, MOV, MP3, WAV, and M4A directly inside your browser.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Who uses RemoveBackgroundMusic.app?</h3>
+        <p>YouTube vloggers resolving background music copyright claims, podcasters rescuing noisy interviews, TikTok &amp; Reels editors swapping BGM, and video teams preparing clean voice tracks for subtitles or AI dubbing.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does the Chrome extension handle my files?</h3>
+        <p>The <a href="https://chromewebstore.google.com/detail/bpm-key-finder-%E2%80%93-tap-temp/lpklajhjhmkibgkkegfblldapdmmkjmm">BPM &amp; Key Finder Chrome extension</a> runs 100% locally in your browser — your songs never leave your device. For web app data handling details, see our <a href="https://removebackgroundmusic.app/privacy-policy">Privacy Policy</a>.</p>
+      </div>
+    </section>
+
+    <div class="cta-banner">
+      <h2>Ready to Clean Up Your Audio Track?</h2>
+      <p>Try browser-based AI vocal isolation in seconds — no software downloads required.</p>
+      <a class="btn btn-lg" href="https://removebackgroundmusic.app/">Launch RemoveBackgroundMusic.app &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="container">
+    <div>&copy; 2026 <a href="https://removebackgroundmusic.app/">RemoveBackgroundMusic.app</a></div>
+    <div class="footer-links">
+      <a href="https://removebackgroundmusic.app/">Home</a>
+      <a href="https://removebackgroundmusic.app/key-bpm-finder">Key &amp; BPM Finder</a>
+      <a href="https://removebackgroundmusic.app/blog/">Blog</a>
+      <a href="https://removebackgroundmusic.app/privacy-policy">Privacy Policy</a>
+      <a href="https://removebackgroundmusic.app/terms-of-service">Terms of Service</a>
+    </div>
+  </footer>
+</body>
+</html>
